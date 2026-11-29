@@ -12,10 +12,26 @@ class Termpdf < Formula
     end
   end
 
+  on_linux do
+    on_intel do
+      url "https://github.com/NiJingzhe/TermPDF/releases/download/v#{TERMPDF_VERSION}/termpdf-#{TERMPDF_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "c8258e39e58d2b3623663f3a2184b7e53e5c780633f2772d1923cd079af24e79"
+    end
+
+    on_arm do
+      url "https://github.com/NiJingzhe/TermPDF/releases/download/v#{TERMPDF_VERSION}/termpdf-#{TERMPDF_VERSION}-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "d443597926fce0f0ee0f00136babee3775662829191dd92c860a67a94bf753ac"
+    end
+  end
+
   def install
     libexec.install "termpdf"
 
-    libexec.install "libpdfium.dylib"
+    if OS.mac?
+      libexec.install "libpdfium.dylib"
+    else
+      libexec.install "libpdfium.so"
+    end
 
     (bin/"termpdf").write <<~EOS
       #!/bin/bash
