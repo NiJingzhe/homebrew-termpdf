@@ -1,5 +1,5 @@
 class Termpdf < Formula
-  TERMPDF_VERSION = "0.5.0".freeze
+  TERMPDF_VERSION = "0.5.1".freeze
 
   desc "Terminal PDF reader using PDFium and the kitty image protocol"
   homepage "https://github.com/NiJingzhe/TermPDF"
@@ -8,19 +8,19 @@ class Termpdf < Formula
   on_macos do
     on_arm do
       url "https://github.com/NiJingzhe/TermPDF/releases/download/v#{TERMPDF_VERSION}/termpdf-#{TERMPDF_VERSION}-aarch64-apple-darwin.tar.gz"
-      sha256 "da1806002bf20bc523e700ffbf74f8783582f57db5a316e595ac1f09a973e406"
+      sha256 "09aa49949ca0b04318034b211132f3c80983e8e1402cd2adb7961e7fcdfc10f1"
     end
   end
 
   on_linux do
     on_intel do
       url "https://github.com/NiJingzhe/TermPDF/releases/download/v#{TERMPDF_VERSION}/termpdf-#{TERMPDF_VERSION}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "c8258e39e58d2b3623663f3a2184b7e53e5c780633f2772d1923cd079af24e79"
+      sha256 "ac4828f8dc8b471e2b438005a08015a91e3e0a61345edcc707880fd674bad3a6"
     end
 
     on_arm do
       url "https://github.com/NiJingzhe/TermPDF/releases/download/v#{TERMPDF_VERSION}/termpdf-#{TERMPDF_VERSION}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "d443597926fce0f0ee0f00136babee3775662829191dd92c860a67a94bf753ac"
+      sha256 "4ae285250c6934c196372b847beb648839e279a29774891a0f820b4d40d0dbd8"
     end
   end
 
